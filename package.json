@@ -1,0 +1,30 @@
+{
+  "name": "ai-strategic-keeper",
+  "version": "0.9.0",
+  "description": "AI Strategic Keeper - Organization report alignment SaaS",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "docker-compose up -d && npm run dev:frontend & npm run dev:backend",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && python -m uvicorn main:app --reload --port 8000",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "db:migrate": "cd backend && alembic upgrade head",
+    "db:reset": "cd backend && alembic downgrade base && alembic upgrade head"
+  },
+  "keywords": [
+    "ai",
+    "strategic",
+    "keeper",
+    "saas"
+  ],
+  "author": "",
+  "license": "MIT"
+}
